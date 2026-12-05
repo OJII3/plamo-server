@@ -1,0 +1,19 @@
+# This workflow is managed by gh actions-lock.
+---
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: DeterminateSystems/nix-installer-action@v23
+
+      - name: Check flake
+        run: nix flake check

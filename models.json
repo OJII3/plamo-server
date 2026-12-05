@@ -1,0 +1,59 @@
+{
+  "defaultModel": "plamo-3-translate-0.8b-gsq-q4_0-mlp",
+  "models": {
+    "plamo-3-translate-0.8b-gsq-q4_0-mlp": {
+      "filename": "plamo-3-translate-0.8b-GSQ-Q4_0-MLP.gguf",
+      "repo": "SU-IKA/plamo-3-translate-0.8b-GGUF",
+      "rev": "6d10178c002cd8b3a4258c8b0187ae59a78c8aa6",
+      "sha256": "cdb040ba17b574072661432e6fb5072b1ca0ba4d669c8eae973f29d7c7aa786f",
+      "sizeBytes": 503782144,
+      "defaultContextWindow": 4096,
+      "source": "community"
+    },
+    "plamo-3-translate-0.8b-q4_0": {
+      "filename": "plamo-3-translate-0.8b-Q4_0.gguf",
+      "repo": "pfnet/plamo-3-translate-0.8b-GGUF",
+      "rev": "7de4409f84a9d70e3a5e87b81e84883d49f77b58",
+      "sha256": "33deed2822f799de4d15bb03bea1ac40efa7d663d9239ee54cc7f65f5ab92917",
+      "sizeBytes": 547543232,
+      "defaultContextWindow": 4096,
+      "source": "official"
+    },
+    "plamo-3-translate-0.8b-q4_k_s-small-output": {
+      "filename": "plamo-3-translate-0.8b-Q4_K_S-small-output.gguf",
+      "repo": "SU-IKA/plamo-3-translate-0.8b-GGUF",
+      "rev": "6d10178c002cd8b3a4258c8b0187ae59a78c8aa6",
+      "sha256": "e5833c44767150e603fb189c2d236bfe696201f670f9c75b63473d6b000e19dc",
+      "sizeBytes": 528554752,
+      "defaultContextWindow": 4096,
+      "source": "community"
+    },
+    "plamo-3-translate-0.8b-q4_k_m": {
+      "filename": "plamo-3-translate-0.8b-Q4_K_M.gguf",
+      "repo": "pfnet/plamo-3-translate-0.8b-GGUF",
+      "rev": "7de4409f84a9d70e3a5e87b81e84883d49f77b58",
+      "sha256": "70891ec70dc7ab4205745a38307867c2881b99239f20327927633abfe4bc9ec6",
+      "sizeBytes": 573126848,
+      "defaultContextWindow": 4096,
+      "source": "official"
+    },
+    "plamo-3-translate-0.8b-q3_k_m": {
+      "filename": "plamo-3-translate-0.8b-Q3_K_M.gguf",
+      "repo": "pfnet/plamo-3-translate-0.8b-GGUF",
+      "rev": "7de4409f84a9d70e3a5e87b81e84883d49f77b58",
+      "sha256": "6c64dd53a367966ec00a7335ff34bb77ad5a893b6fbc7bf9ae51f7241e0dbfbe",
+      "sizeBytes": 486385856,
+      "defaultContextWindow": 4096,
+      "source": "official"
+    },
+    "plamo-3-translate-2b-q4_k_m": {
+      "filename": "plamo-3-translate-2b-Q4_K_M.gguf",
+      "repo": "pfnet/plamo-3-translate-2b-GGUF",
+      "rev": "caf0267797e8a4ae418e7d8c480746be2ea6040c",
+      "sha256": "1ffd9073afcc70e35ccc942428aa2b73d7aa2b9ea779bf504b775369e0276c13",
+      "sizeBytes": 1807203040,
+      "defaultContextWindow": 8192,
+      "source": "official"
+    }
+  }
+}
