@@ -11,7 +11,7 @@ PLaMo 3 Translate をローカルの OpenAI 互換 API として再現可能に�
 
 ## Intel N150 での実測比較
 
-Intel N150（4 コア CPU・メモリ 14 GiB・`llama.cpp` v1.1.0 Alder Lake バックエンド・`-t 3`・`-c 4096`・`-np 1`）で各量子化モデルを比較した結果です。`Q4_0` 系は Alder Lake 向け SIMD 最適化によりプロンプト処理が高速になり、特に独立派生版の `plamo-3-translate-0.8b-GSQ-Q4_0-MLP` が最小サイズ・最速・低メモリを両立したため既定モデルとしています。
+Intel N150（4 コア CPU・メモリ 14 GiB・`llama.cpp` v1.1.0 Alder Lake バックエンド・`-t 3`・`-c 8192` 運用 / ベンチ時は `-c 4096`・`-np 1`）で各量子化モデルを比較した結果です。`Q4_0` 系は Alder Lake 向け SIMD 最適化によりプロンプト処理が高速になり、特に独立派生版の `plamo-3-translate-0.8b-GSQ-Q4_0-MLP` が最小サイズ・最速・低メモリを両立したため既定モデルとしています。
 
 | モデル ID | 配布元 | ファイルサイズ | pp64 (t/s) | tg48 (t/s) | 実翻訳時間 | VmRSS |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -80,7 +80,7 @@ curl -sS http://127.0.0.1:8080/health
 
 ## Klein との接続例
 
-`.runtime/pi/models.json` にローカルプロバイダを定義します。
+`.runtime/pi/models.json` にローカルプロバイダを定義します。Pi の `pi-ai` は入力上限用に安全マージン 4096 トークンを差し引くため、`contextWindow` は `4096` より大きい値（`8192` など）を指定します。
 
 ```json
 {
@@ -101,7 +101,7 @@ curl -sS http://127.0.0.1:8080/health
           "name": "PLaMo 3 Translate 0.8B GSQ-Q4_0-MLP (local)",
           "reasoning": false,
           "input": ["text"],
-          "contextWindow": 4096,
+          "contextWindow": 8192,
           "maxTokens": 2048
         }
       ]
