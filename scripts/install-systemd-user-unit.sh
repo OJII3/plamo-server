@@ -14,6 +14,8 @@ Options:
   --memory-high <size>  systemd MemoryHigh (default: 1500M)
   --memory-max <size>   systemd MemoryMax (default: 2G)
   --unit-name <name>    systemd user unit base name (default: plamo-translate)
+  --bin-link <path>     Stable symlink (also a GC root) to the package
+                        (default: $XDG_DATA_HOME/plamo-server/current)
   --no-start            Write unit and reload daemon without enabling/starting
   -h, --help            Show this help message
 EOF
@@ -34,6 +36,7 @@ main() {
   local memory_high="1500M"
   local memory_max="2G"
   local unit_name="plamo-translate"
+  local bin_link="${XDG_DATA_HOME:-$HOME/.local/share}/plamo-server/current"
   local start_service=1
 
   while [[ $# -gt 0 ]]; do
@@ -93,6 +96,11 @@ main() {
         unit_name="$2"
         shift 2
         ;;
+      --bin-link)
+        [[ $# -ge 2 ]] || { echo "Missing value for --bin-link" >&2; exit 2; }
+        bin_link="$2"
+        shift 2
+        ;;
       --no-start)
         start_service=0
         shift
@@ -115,8 +123,19 @@ main() {
   fi
   "$PLAMO_SERVER_BIN" "${fetch_args[@]}" >/dev/null
 
+  # systemd の ExecStart に /nix/store の生パスを書くと、そのパスが GC された
+  # 時点で 203/EXEC になり二度と起動しなくなる。GC ルートも兼ねる安定パスを
+  # 作ってそこ経由で起動する。
+  mkdir -p "$(dirname "$bin_link")"
+  if command -v nix-store >/dev/null 2>&1; then
+    nix-store --add-root "$bin_link" --indirect --realise "$PLAMO_SERVER_BIN" >/dev/null
+  else
+    ln -sfn "$PLAMO_SERVER_BIN" "$bin_link"
+  fi
+  local server_bin="$bin_link/bin/plamo-translate-server"
+
   local exec_cmd
-  exec_cmd="$PLAMO_SERVER_BIN --model $(printf '%q' "$model") --host $(printf '%q' "$host") --port $(printf '%q' "$port") --threads $(printf '%q' "$threads") --parallel $(printf '%q' "$parallel")"
+  exec_cmd="$server_bin --model $(printf '%q' "$model") --host $(printf '%q' "$host") --port $(printf '%q' "$port") --threads $(printf '%q' "$threads") --parallel $(printf '%q' "$parallel")"
   if [[ -n "$ctx_size" ]]; then
     exec_cmd="$exec_cmd --ctx-size $(printf '%q' "$ctx_size")"
   fi
@@ -136,6 +155,8 @@ main() {
 Description=PLaMo 3 Translate local OpenAI-compatible server
 Wants=network-online.target
 After=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
 
 [Service]
 Type=simple

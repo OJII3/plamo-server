@@ -121,6 +121,8 @@ in
         Description = "PLaMo 3 Translate local OpenAI-compatible server";
         Wants = [ "network-online.target" ];
         After = [ "network-online.target" ];
+        StartLimitIntervalSec = 60;
+        StartLimitBurst = 5;
       };
       Service = {
         Type = "simple";

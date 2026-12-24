@@ -46,6 +46,8 @@ nix run github:OJII3/plamo-server -- --fetch-only
 nix run github:OJII3/plamo-server#install-systemd-user-unit
 ```
 
+インストーラはパッケージを `$XDG_DATA_HOME/plamo-server/current`（既定 `~/.local/share/plamo-server/current`）へのシンボリックリンクに固定し、`nix-store --add-root` で GC ルートも張ります。unit の `ExecStart` はこの安定パス経由になるため、`/nix/store` のパスがガベージコレクションされてもサービスが起動不能になりません。`Restart=` の無限ループを避けるため `StartLimitIntervalSec=60` / `StartLimitBurst=5` も設定します。リンク先は `--bin-link` で変更できます。
+
 起動確認は `/health` エンドポイントで行えます。
 
 ```bash
